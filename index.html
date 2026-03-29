@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>⚠️ Device Locked</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin:0;
+      padding:0;
+      background:black;
+      color:red;
+      font-family:monospace;
+      overflow:hidden;
+      text-align:center;
+    }
+    #screen {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:black;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+    }
+    #warning {
+      font-size:30px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%{opacity:1;}
+      50%{opacity:0;}
+      100%{opacity:1;}
+    }
+    #terminal {
+      margin-top:20px;
+      color:#00ff00;
+      white-space:pre-wrap;
+      font-size:14px;
+    }
+    input, button {
+      padding:10px;
+      margin-top:15px;
+      font-size:16px;
+      border:none;
+      border-radius:5px;
+    }
+    button {
+      background:red;
+      color:white;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+<div id="screen">
+  <div id="warning">⚠️ DEVICE ACCESS GRANTED ⚠️</div>
+  <div id="info"></div>
+  <div id="terminal"></div>
+
+  <div id="inputBox" style="display:none;">
+    <input id="name" placeholder="Enter your name">
+    <br>
+    <button onclick="finish()">UNLOCK</button>
+  </div>
+</div>
+
+<audio id="alarm" src="https://www.soundjay.com/alarm/sounds/alarm-01.mp3"></audio>
+
+<script>
+// Fake info
+let ip = "10." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255);
+let device = navigator.userAgent;
+
+document.getElementById("info").innerHTML =
+"IP: " + ip + "<br>Device: " + device + "<br>Status: Camera & Mic Access Granted";
+
+// Terminal messages
+let lines = [
+"[+] Initializing attack module...",
+"[+] Camera access granted...",
+"[+] Microphone access granted...",
+"[+] Downloading personal data...",
+"[!] WARNING: Device fully compromised",
+"[+] Uploading files...",
+"[+] Locking system..."
+];
+
+let i=0;
+let terminal = document.getElementById("terminal");
+
+function typeLine(){
+  if(i < lines.length){
+    terminal.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(typeLine,800);
+  } else {
+    document.getElementById("inputBox").style.display = "block";
+  }
+}
+typeLine();
+
+// Red flash background
+let flash=0;
+setInterval(()=>{
+  document.body.style.background = flash%2===0?'black':'darkred';
+  flash++;
+},200);
+
+// Wiggle effect
+let wiggle=0;
+setInterval(()=>{
+  document.getElementById("screen").style.transform =
+  wiggle%2===0?'translateX(5px)':'translateX(-5px)';
+  wiggle++;
+},50);
+
+// Play alarm after user tap (mobile safe)
+document.body.onclick = function(){
+  document.getElementById("alarm").play();
+}
+
+// Final message
+function finish(){
+  let name = document.getElementById("name").value || "User";
+  terminal.innerHTML += "\n\n⚠️ SYSTEM MESSAGE:\nAccess Simulation Completed\nUser: "
+  + name + "\n\nAuthorized by: BOSTAN KHAN HACKER 😎🔥";
+}
+</script>
+
+</body>
+  </html>
